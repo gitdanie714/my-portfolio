@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+
+test("home page loads, navigation reaches featured work, and contact is available", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Frontend Product Engineer",
+    }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/#featured-projects$/);
+  await expect(
+    page.getByRole("heading", { name: "Interfaces with a reason behind them." }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Email Ella/ })).toHaveAttribute(
+    "href",
+    "mailto:daniellamarachi16@gmail.com",
+  );
+});
+
+test("CRM report filters respond to category and severity", async ({ page }) => {
+  await page.goto("/case-studies/crm");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "CRM application" }),
+  ).toBeVisible();
+  await expect(page.locator(".bug-card")).toHaveCount(3);
+
+  await page.getByLabel("Category").selectOption("API");
+  await expect(page.locator(".bug-card")).toHaveCount(0);
+  await expect(page.getByText("No reports match these filters.")).toBeVisible();
+
+  await page.getByLabel("Category").selectOption("All categories");
+  await page.getByLabel("Severity").selectOption("High");
+  await expect(page.locator(".bug-card")).toHaveCount(0);
+});
+
+test("HRM detail route and downloadable template are available", async ({
+  page,
+}) => {
+  await page.goto("/case-studies/hrm");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "HRM application" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Download report template" }),
+  ).toHaveAttribute("href", "/sample-bug-report.md");
+  await expect(
+    page.getByRole("link", { name: "All case studies" }),
+  ).toHaveAttribute("href", "/#quality-case-studies");
+});
+
+test("portfolio routes have no browser console errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
+  await page.goto("/");
+  await page.goto("/case-studies/crm");
+  await page.goto("/case-studies/hrm");
+
+  expect(errors).toEqual([]);
+});

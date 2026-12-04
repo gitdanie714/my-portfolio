@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f5f1e9"/>
+  <circle cx="1030" cy="130" r="250" fill="#dfe8df"/>
+  <circle cx="1100" cy="110" r="70" fill="#df7859"/>
+  <text x="100" y="230" fill="#1e4c42" font-family="Georgia,serif" font-size="32">PORTFOLIO / 2026</text>
+  <text x="96" y="350" fill="#1e4c42" font-family="Georgia,serif" font-size="90">Ella</text>
+  <text x="100" y="430" fill="#344b44" font-family="Arial,sans-serif" font-size="36">Frontend Product Engineer</text>
+  <path d="M100 485h160" stroke="#df7859" stroke-width="8"/>
+</svg>
