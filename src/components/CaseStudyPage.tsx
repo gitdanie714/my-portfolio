@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   bugCategories,
   caseStudies,
-  samplePlaywrightTest,
+  sampleSeleniumTest,
   severities,
 } from "../data/portfolio";
 
@@ -71,7 +71,7 @@ export function CaseStudyPage({ id }: { id: string }) {
             <h3>Role, scope &amp; tools</h3>
             <p>{study.scope}</p>
             <p className="tool-list">
-              Postman · Jest · Supertest · Vitest · Playwright
+              Postman · Jest · Supertest · Vitest · Selenium
             </p>
           </div>
         </div>
@@ -214,7 +214,7 @@ export function CaseStudyPage({ id }: { id: string }) {
           Replace the TODOs with a real, sanitised example.
         </p>
         <pre className="code-sample">
-          <code>{samplePlaywrightTest}</code>
+          <code>{sampleSeleniumTest}</code>
         </pre>
       </section>
     </main>

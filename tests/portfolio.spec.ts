@@ -67,6 +67,45 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   );
 });
 
+test("project technology tags use local icons and retain text fallbacks", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const iconCases = [
+    ["Scentara", "React", "/icons/react.svg"],
+    ["Scentara", "Tailwind CSS", "/icons/tailwindcss.svg"],
+    ["CRM application", "Postman", "/icons/postman.svg"],
+    ["CRM application", "Jest", "/icons/jest.svg"],
+    ["CRM application", "Vitest", "/icons/vitest.svg"],
+    ["CRM application", "Selenium", "/icons/selenium.svg"],
+  ] as const;
+
+  for (const [projectTitle, technology, iconPath] of iconCases) {
+    const project = page
+      .locator(".project-card")
+      .filter({ has: page.getByRole("heading", { name: projectTitle }) });
+    const tag = project.locator(".tag").filter({ hasText: technology });
+    const icon = tag.locator("img");
+
+    await expect(tag).toContainText(technology);
+    await expect(icon).toHaveAttribute("src", iconPath);
+    await expect(icon).toHaveAttribute("alt", "");
+    await expect
+      .poll(() => icon.evaluate((element: HTMLImageElement) => element.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+
+  const scentara = page
+    .locator(".project-card")
+    .filter({ has: page.getByRole("heading", { name: "Scentara" }) });
+  const contextApiTag = scentara
+    .locator(".tag")
+    .filter({ hasText: "Context API" });
+  await expect(contextApiTag).toBeVisible();
+  await expect(contextApiTag.locator("img")).toHaveCount(0);
+});
+
 test("experience section shows roles, dates, and the remaining verified-outcome TODO", async ({
   page,
 }) => {

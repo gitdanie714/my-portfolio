@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { CaseStudyPage } from "./components/CaseStudyPage";
 import { Section } from "./components/Section";
 import {
@@ -5,13 +6,87 @@ import {
   experience,
   profile,
   projects,
+  stackIcons,
   skillGroups,
 } from "./data/portfolio";
 
-const skillIcons: Record<string, string> = {
-  TypeScript: "/icons/typescript.svg",
-  Java: "/icons/java.svg",
-};
+function hasStackIcon(name: string): name is keyof typeof stackIcons {
+  return Object.prototype.hasOwnProperty.call(stackIcons, name);
+}
+
+function DocumentIcon() {
+  return (
+    <svg aria-hidden="true" className="cv-icon" fill="none" viewBox="0 0 24 24">
+      <path
+        d="M7 3h7l5 5v13H7V3Zm7 0v5h5m-9 5h6m-6 4h6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
+function SkillProgress({
+  name,
+  percentage,
+}: {
+  name: string;
+  percentage: number;
+}) {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const start = performance.now();
+    const duration = 1000;
+
+    const animate = (now: number) => {
+      const progressRatio = Math.min((now - start) / duration, 1);
+      setProgress(Math.round(percentage * progressRatio));
+
+      if (progressRatio < 1) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [percentage]);
+
+  return (
+    <li className="skill-item">
+      <div className="skill-item-heading">
+        <span className="skill-name">
+          {hasStackIcon(name) ? (
+            <img
+              alt=""
+              aria-hidden="true"
+              className="skill-icon"
+              src={stackIcons[name]}
+            />
+          ) : null}
+          {name}
+        </span>
+        <span className="skill-percentage">{progress}%</span>
+      </div>
+      <div
+        aria-label={`${name}: ${progress}%`}
+        aria-valuemax={100}
+        aria-valuemin={0}
+        aria-valuenow={progress}
+        className="skill-progress-track"
+        role="progressbar"
+      >
+        <div
+          className="skill-progress-fill"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+    </li>
+  );
+}
 
 function SocialLink({
   label,
@@ -76,17 +151,27 @@ function HomePage() {
               )}
               {profile.cv ? (
                 <a
-                  className="social-link"
+                  aria-label="Download CV"
+                  className="cv-icon-control"
+                  data-tooltip="Download CV"
                   download={
                     profile.cv.startsWith("/") ||
                     profile.cv.toLowerCase().endsWith(".pdf")
                   }
                   href={profile.cv}
+                  title="Download CV"
                 >
-                  CV <span aria-hidden="true">↓</span>
+                  <DocumentIcon />
                 </a>
               ) : (
-                <span className="missing-link">CV · TODO: add file or URL</span>
+                <span
+                  aria-label="CV download is not configured"
+                  className="cv-icon-control cv-icon-placeholder"
+                  data-tooltip="CV not added yet"
+                  title="Add a CV file or URL to enable download"
+                >
+                  <DocumentIcon />
+                </span>
               )}
               <SocialLink href={profile.email} label="Contact" />
             </div>
@@ -140,11 +225,24 @@ function HomePage() {
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <div className="tag-row" aria-label="Project technologies">
-                    {project.stack.map((item) => (
-                      <span className="tag" key={item}>
-                        {item}
-                      </span>
-                    ))}
+                    {project.stack.map((item) => {
+                      const icon = hasStackIcon(item) ? stackIcons[item] : null;
+
+                      return (
+                        <span className="tag" key={item}>
+                          {icon && (
+                            <img
+                              alt=""
+                              aria-hidden="true"
+                              className="tag-icon"
+                              decoding="async"
+                              src={icon}
+                            />
+                          )}
+                          {item}
+                        </span>
+                      );
+                    })}
                   </div>
                   <details className="project-case-details">
                     <summary>Case study details</summary>
@@ -200,7 +298,7 @@ function HomePage() {
                         GitHub <span aria-hidden="true">↗</span>
                       </a>
                     )}
-                    {project.linksTodo && (
+                    {"linksTodo" in project && project.linksTodo && (
                       <span className="missing-link">
                         Project links · TODO
                       </span>
@@ -315,8 +413,7 @@ function HomePage() {
           title="A clear view of what I bring."
         >
           <p className="section-copy">
-            Levels reflect my current working confidence—not years of
-            experience or a claim of mastery.
+            Percentages show my current self-assessed confidence in each skill.
           </p>
           <div className="skills-grid">
             {skillGroups.map((group, index) => (
@@ -325,21 +422,7 @@ function HomePage() {
                 <h3>{group.title}</h3>
                 <ul>
                   {group.skills.map((skill) => (
-                    <li key={skill.name}>
-                      <span className="skill-name">
-                        {skillIcons[skill.name] ? (
-                          <img
-                            alt={skill.name}
-                            className="skill-icon"
-                            src={skillIcons[skill.name]}
-                            title={skill.name}
-                          />
-                        ) : (
-                          skill.name
-                        )}
-                      </span>
-                      <span className="skill-level">{skill.level}</span>
-                    </li>
+                    <SkillProgress key={skill.name} {...skill} />
                   ))}
                 </ul>
               </article>
@@ -363,19 +446,27 @@ function HomePage() {
           </a>
           {profile.cv ? (
             <a
-              className="contact-cv"
+              aria-label="Download CV"
+              className="contact-cv cv-icon-control"
+              data-tooltip="Download CV"
               download={
                 profile.cv.startsWith("/") ||
                 profile.cv.toLowerCase().endsWith(".pdf")
               }
               href={profile.cv}
+              title="Download CV"
             >
-              Download CV ↓
+              <DocumentIcon />
             </a>
           ) : (
-            <p className="contact-cv">
-              CV · TODO: add a downloadable CV file or URL
-            </p>
+            <span
+              aria-label="CV download is not configured"
+              className="contact-cv cv-icon-control cv-icon-placeholder"
+              data-tooltip="CV not added yet"
+              title="Add a CV file or URL to enable download"
+            >
+              <DocumentIcon />
+            </span>
           )}
         </section>
       </main>
