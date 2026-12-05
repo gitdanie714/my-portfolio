@@ -20,7 +20,7 @@ export const profile = {
   github: "https://github.com/gitdanie714",
   email: "mailto:daniellamarachi16@gmail.com",
   linkedIn: "www.linkedin.com/in/daniella-amarachi",
-  cv: "",
+  cv: "https://docs.google.com/document/d/1zwie78Dz8pgT1GKT7bBxXJVqcNEWRnCe/edit?usp=drive_link&ouid=101062685791051712635&rtpof=true&sd=true",
 };
 
 export const projects = [
