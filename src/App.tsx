@@ -2,10 +2,16 @@ import { CaseStudyPage } from "./components/CaseStudyPage";
 import { Section } from "./components/Section";
 import {
   caseStudies,
+  experience,
   profile,
   projects,
   skillGroups,
 } from "./data/portfolio";
+
+const skillIcons: Record<string, string> = {
+  TypeScript: "/icons/typescript.svg",
+  Java: "/icons/java.svg",
+};
 
 function SocialLink({
   label,
@@ -39,6 +45,7 @@ function HomePage() {
         <nav aria-label="Main navigation">
           <a href="#featured-projects">Work</a>
           <a href="#quality-case-studies">Quality</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -85,7 +92,7 @@ function HomePage() {
             </div>
           </div>
           <div aria-hidden="true" className="hero-art">
-            <span className="art-index">01 — 05</span>
+            <span className="art-index">01 — 06</span>
             <div className="art-shape art-shape-large" />
             <div className="art-shape art-shape-small" />
             <span className="art-caption">PRODUCT / PEOPLE / DETAIL</span>
@@ -241,7 +248,42 @@ function HomePage() {
         </Section>
 
         <Section
-          eyebrow="03 / About"
+          eyebrow="03 / Experience"
+          id="experience"
+          title="Experience shaped by shipping and quality."
+        >
+          <div className="experience-list">
+            {experience.map((item) => (
+              <article className="experience-item" key={item.role}>
+                <div className="experience-meta">
+                  <p className="experience-period">{item.period}</p>
+                  <h3>{item.role}</h3>
+                  <p className="experience-organization">
+                    {item.organization}
+                    {item.context && <span> · {item.context}</span>}
+                  </p>
+                </div>
+                <ul>
+                  {item.highlights.map((highlight) => (
+                    <li
+                      className={
+                        highlight.startsWith("TODO:")
+                          ? "experience-todo"
+                          : undefined
+                      }
+                      key={highlight}
+                    >
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          eyebrow="04 / About"
           id="about"
           title="Frontend first. Product-minded by default."
         >
@@ -268,7 +310,7 @@ function HomePage() {
         </Section>
 
         <Section
-          eyebrow="04 / Skills"
+          eyebrow="05 / Skills"
           id="skills"
           title="A clear view of what I bring."
         >
@@ -284,7 +326,18 @@ function HomePage() {
                 <ul>
                   {group.skills.map((skill) => (
                     <li key={skill.name}>
-                      <span>{skill.name}</span>
+                      <span className="skill-name">
+                        {skillIcons[skill.name] ? (
+                          <img
+                            alt={skill.name}
+                            className="skill-icon"
+                            src={skillIcons[skill.name]}
+                            title={skill.name}
+                          />
+                        ) : (
+                          skill.name
+                        )}
+                      </span>
                       <span className="skill-level">{skill.level}</span>
                     </li>
                   ))}
@@ -295,7 +348,7 @@ function HomePage() {
         </Section>
 
         <section aria-labelledby="contact-title" className="contact" id="contact">
-          <p className="eyebrow">05 / Contact</p>
+          <p className="eyebrow">06 / Contact</p>
           <h2 className="display-title" id="contact-title">
             Let’s make the next
             <br />

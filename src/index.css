@@ -153,6 +153,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .project-case-details summary::-webkit-details-marker { display: none; }
 .project-case-details summary::after { content: "+"; float: right; color: var(--coral); font-family: var(--mono); font-size: 1rem; }
 .project-case-details[open] summary::after { content: "−"; }
+.experience-list { margin-top: 2rem; border-top: 1px solid var(--line); }
+.experience-item { display: grid; gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); }
+.experience-period { margin: 0 0 .65rem; color: var(--coral); font-family: var(--mono); font-size: .7rem; }
+.experience-meta h3 { margin: 0; color: var(--forest-deep); font-family: var(--serif); font-size: 1.4rem; font-weight: 500; }
+.experience-organization { margin: .45rem 0 0; color: var(--ink-soft); font-size: .82rem; }
+.experience-item ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .88rem; line-height: 1.7; }
+.experience-todo { color: var(--coral); }
 .sanitised-note { max-width: 850px; margin: 1.5rem 0 0; padding: .95rem 1.1rem; border-left: 3px solid var(--coral); color: var(--ink-soft); background: var(--surface); font-size: .83rem; line-height: 1.65; }
 .case-link-grid { display: grid; gap: .75rem; margin-top: 1.8rem; }
 .case-link-card { display: grid; min-height: 94px; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: var(--surface); grid-template-columns: auto 1fr auto; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease; }
@@ -171,7 +178,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .skill-index { color: var(--coral); font-family: var(--mono); font-size: .65rem; }
 .skill-group h3 { margin: .9rem 0 1rem; color: var(--forest-deep); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
 .skill-group ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-.skill-group li { display: flex; justify-content: space-between; gap: .7rem; color: var(--ink-soft); font-size: .78rem; }
+.skill-group li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; color: var(--ink-soft); font-size: .78rem; }
+.skill-name { display: inline-flex; min-height: 1.8rem; align-items: center; }
+.skill-icon { display: block; width: 1.75rem; height: 1.75rem; object-fit: contain; }
 .skill-level { flex: 0 0 auto; color: var(--ink-muted); font-family: var(--mono); font-size: .62rem; }
 
 .contact { margin: clamp(4.5rem, 9vw, 8rem) 0; padding: clamp(2rem, 6vw, 5rem); color: #f8f5ee; background: #173a33; }
@@ -226,6 +235,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
   .project-grid { grid-template-columns: 1fr; }
   .project-card { grid-template-columns: 1fr; }
   .project-visual { height: clamp(140px, 38vw, 200px); }
+  .experience-item { grid-template-columns: 1fr; gap: .8rem; }
   .about-layout, .case-grid, .bug-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {

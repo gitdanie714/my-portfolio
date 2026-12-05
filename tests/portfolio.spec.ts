@@ -67,6 +67,52 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   );
 });
 
+test("experience section shows roles, dates, and the remaining verified-outcome TODO", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Experience", exact: true }).click();
+
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Experience shaped by shipping and quality.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Software QA Engineer" }),
+  ).toBeVisible();
+  await expect(page.getByText("Aug 2026 – Present")).toBeVisible();
+  await expect(page.getByText("M360 Solutions · Marketing agency")).toBeVisible();
+  await expect(
+    page.getByText(/TODO: Add a verified bug, release, or process improvement/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Software Engineer" }),
+  ).toBeVisible();
+  await expect(page.getByText("Sept 2025 – July 2026")).toBeVisible();
+});
+
+test("TypeScript and Java skills display accessible language icons", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const frontendSkills = page
+    .locator(".skill-group")
+    .filter({ has: page.getByRole("heading", { name: "Frontend" }) });
+  const backendSkills = page
+    .locator(".skill-group")
+    .filter({ has: page.getByRole("heading", { name: "API & Backend" }) });
+
+  await expect(
+    frontendSkills.getByRole("img", { name: "TypeScript" }),
+  ).toHaveAttribute("src", "/icons/typescript.svg");
+  await expect(
+    backendSkills.getByRole("img", { name: "Java" }),
+  ).toHaveAttribute("src", "/icons/java.svg");
+});
+
 test("CRM report filters respond to category and severity", async ({ page }) => {
   await page.goto("/case-studies/crm");
 

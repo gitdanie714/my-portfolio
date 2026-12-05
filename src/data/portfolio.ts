@@ -119,6 +119,30 @@ export const projects = [
   },
 ] as const;
 
+export const experience = [
+  {
+    role: "Software QA Engineer",
+    organization: "M360 Solutions",
+    context: "Marketing agency",
+    period: "Aug 2026 – Present",
+    highlights: [
+      "Test and assure the quality of web products for agency clients, including API testing with Postman.",
+      "Carried out quality engineering on a CRM/HRM platform, covering authentication, role-based access control (RBAC), and tenant isolation.",
+      "TODO: Add a verified bug, release, or process improvement and its real outcome, if available.",
+    ],
+  },
+  {
+    role: "Software Engineer",
+    organization: "Freelancing",
+    context: "",
+    period: "Sept 2025 – July 2026",
+    highlights: [
+      "Developed full-stack applications and managed deployments and cloud configurations.",
+      "Software Design & Engineering.",
+    ],
+  },
+] as const;
+
 export const skillGroups: {
   title: string;
   skills: { name: string; level: SkillLevel }[];
