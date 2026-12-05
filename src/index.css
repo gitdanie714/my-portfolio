@@ -131,6 +131,8 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid
 .project-visual { position: relative; display: grid; min-height: 260px; place-items: center; overflow: hidden; background: var(--wash); }
 .project-visual::before, .project-visual::after { position: absolute; width: 75%; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--forest) 48%, transparent); border-radius: 50%; content: ""; }
 .project-visual::after { width: 52%; border-color: var(--coral); transform: translate(25%, -5%) scaleY(.72); }
+.project-visual.has-preview::before, .project-visual.has-preview::after { display: none; }
+.project-preview-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center top; }
 .project-visual-2 { background: color-mix(in srgb, var(--wash) 65%, var(--paper)); }
 .project-visual-2::before { border-radius: 28% 72% 44% 56% / 51% 38% 62% 49%; transform: rotate(38deg); }
 .project-visual-2::after { border-radius: 35%; transform: rotate(-20deg); }

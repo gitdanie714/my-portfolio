@@ -37,6 +37,7 @@ export const projects = [
     repoUrl: "https://github.com/gitdanie714/Scentara",
     linksTodo: false,
     caseStudyUrl: "",
+    image: null,
   },
   {
     id: "video-conferencing",
@@ -58,6 +59,7 @@ export const projects = [
     repoUrl: "",
     linksTodo: true,
     caseStudyUrl: "",
+    image: null,
   },
   {
     id: "crm",
@@ -79,6 +81,10 @@ export const projects = [
     repoUrl: "https://github.com/M360-Suites/CRM-client",
     linksTodo: true,
     caseStudyUrl: "/case-studies/crm",
+    image: {
+      src: "/images/crm-preview.jpg",
+      alt: "CRM360 sign-in page and public CRM product preview",
+    },
   },
   {
     id: "hrm",
@@ -100,6 +106,10 @@ export const projects = [
     repoUrl: "https://github.com/M360-Suites/hrm360-clientside",
     linksTodo: true,
     caseStudyUrl: "/case-studies/hrm",
+    image: {
+      src: "/images/hrm-preview.jpg",
+      alt: "HRM360 public homepage introducing its workforce management product",
+    },
   },
 ] as const;
 

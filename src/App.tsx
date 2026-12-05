@@ -108,10 +108,22 @@ function HomePage() {
           <div className="project-grid">
             {projects.map((project, index) => (
               <article className="project-card" key={project.id}>
-                <div className={`project-visual project-visual-${index + 1}`}>
-                  <span className="visual-mark">
-                    {index === 0 ? "S" : "↗"}
-                  </span>
+                <div
+                  className={`project-visual project-visual-${index + 1}${project.image ? " has-preview" : ""}`}
+                >
+                  {project.image ? (
+                    <img
+                      alt={project.image.alt}
+                      className="project-preview-image"
+                      decoding="async"
+                      loading="lazy"
+                      src={project.image.src}
+                    />
+                  ) : (
+                    <span aria-hidden="true" className="visual-mark">
+                      {index === 0 ? "S" : "↗"}
+                    </span>
+                  )}
                   <span className="visual-number">
                     0{index + 1} / PROJECT
                   </span>

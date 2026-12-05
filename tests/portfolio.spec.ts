@@ -18,6 +18,19 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "CRM application" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "HRM application" })).toBeVisible();
+  for (const [title, imagePath] of [
+    ["CRM application", "/images/crm-preview.jpg"],
+    ["HRM application", "/images/hrm-preview.jpg"],
+  ]) {
+    const project = page
+      .locator(".project-card")
+      .filter({ has: page.getByRole("heading", { name: title }) });
+    const image = project.getByRole("img");
+    await expect(image).toHaveAttribute("src", imagePath);
+    await expect
+      .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+      .toBeGreaterThan(0);
+  }
   const caseStudyLinks = page.getByRole("link", { name: "Read case study" });
   await expect(caseStudyLinks).toHaveCount(2);
   await expect(caseStudyLinks.nth(0)).toHaveAttribute(
