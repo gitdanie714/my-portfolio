@@ -42,6 +42,15 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   }
   await expect(page.getByRole("heading", { name: "CRM application" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "HRM application" })).toBeVisible();
+  const scentaraProject = page
+    .locator(".project-card")
+    .filter({ has: page.getByRole("heading", { name: "Scentara" }) });
+  const caseStudyDetails = scentaraProject.getByText("Case study details");
+  await expect(caseStudyDetails).toBeVisible();
+  await caseStudyDetails.click();
+  await expect(
+    scentaraProject.getByText("My contribution", { exact: true }),
+  ).toBeVisible();
   const caseStudyLinks = page.getByRole("link", { name: "Read case study" });
   await expect(caseStudyLinks).toHaveCount(2);
   await expect(caseStudyLinks.nth(0)).toHaveAttribute(

@@ -132,28 +132,6 @@ function HomePage() {
                   <p className="eyebrow">{project.kind}</p>
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
-                  <dl className="project-details">
-                    <div>
-                      <dt>Context</dt>
-                      <dd>{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>My contribution</dt>
-                      <dd>{project.role}</dd>
-                    </div>
-                    <div>
-                      <dt>Stack &amp; decisions</dt>
-                      <dd>{project.stack.join(" · ")}. {project.decisions}</dd>
-                    </div>
-                    <div>
-                      <dt>Challenge</dt>
-                      <dd>{project.challenge}</dd>
-                    </div>
-                    <div>
-                      <dt>Result / next</dt>
-                      <dd>{project.next}</dd>
-                    </div>
-                  </dl>
                   <div className="tag-row" aria-label="Project technologies">
                     {project.stack.map((item) => (
                       <span className="tag" key={item}>
@@ -161,6 +139,31 @@ function HomePage() {
                       </span>
                     ))}
                   </div>
+                  <details className="project-case-details">
+                    <summary>Case study details</summary>
+                    <dl className="project-details">
+                      <div>
+                        <dt>Context</dt>
+                        <dd>{project.problem}</dd>
+                      </div>
+                      <div>
+                        <dt>My contribution</dt>
+                        <dd>{project.role}</dd>
+                      </div>
+                      <div>
+                        <dt>Stack &amp; decisions</dt>
+                        <dd>{project.stack.join(" · ")}. {project.decisions}</dd>
+                      </div>
+                      <div>
+                        <dt>Challenge</dt>
+                        <dd>{project.challenge}</dd>
+                      </div>
+                      <div>
+                        <dt>Result / next</dt>
+                        <dd>{project.next}</dd>
+                      </div>
+                    </dl>
+                  </details>
                   <div className="project-links">
                     {project.caseStudyUrl && (
                       <a
