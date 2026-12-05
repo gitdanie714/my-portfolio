@@ -7,7 +7,7 @@ export const profile = {
     "I build clear, dependable interfaces with React and TypeScript, connecting thoughtful user flows to the product logic behind them.",
   github: "https://github.com/gitdanie714",
   email: "mailto:daniellamarachi16@gmail.com",
-  linkedIn: "",
+  linkedIn: "www.linkedin.com/in/daniella-amarachi",
   cv: "",
 };
 
@@ -36,6 +36,7 @@ export const projects = [
     liveUrl: "https://scentara-nine.vercel.app",
     repoUrl: "https://github.com/gitdanie714/Scentara",
     linksTodo: false,
+    caseStudyUrl: "",
   },
   {
     id: "video-conferencing",
@@ -56,6 +57,49 @@ export const projects = [
     liveUrl: "",
     repoUrl: "",
     linksTodo: true,
+    caseStudyUrl: "",
+  },
+  {
+    id: "crm",
+    title: "CRM application",
+    kind: "Quality engineering · CRM",
+    summary:
+      "API and UI testing across authentication, role-based access, bulk email, and automation workflows.",
+    problem:
+      "TODO: Describe the CRM context without identifying a client or disclosing confidential information.",
+    role:
+      "Software quality assurance work covering API and UI testing with Postman, Jest, Supertest, Vitest, and Playwright. TODO: Add your exact responsibilities and engagement type.",
+    stack: ["Postman", "Jest", "Supertest", "Vitest", "Playwright"],
+    decisions:
+      "TODO: Describe your test approach and technical decisions based on the work you performed.",
+    challenge:
+      "TODO: Add a verified testing challenge and how you approached it.",
+    next: "TODO: Add a verified result or what you would improve next.",
+    liveUrl: "https://app.crm360online.com",
+    repoUrl: "https://github.com/M360-Suites/CRM-client",
+    linksTodo: true,
+    caseStudyUrl: "/case-studies/crm",
+  },
+  {
+    id: "hrm",
+    title: "HRM application",
+    kind: "Quality engineering · HRM",
+    summary:
+      "API and UI testing adapted to HR workflows and role-based access.",
+    problem:
+      "TODO: Describe the HRM context and workflows tested without identifying a client or user.",
+    role:
+      "QA scope and tooling adapted to HR workflows and role-based access. TODO: Add your exact responsibilities, modules tested, and engagement type.",
+    stack: ["Postman", "Jest", "Supertest", "Vitest", "Playwright"],
+    decisions:
+      "TODO: Describe your test approach and technical decisions based on the work you performed.",
+    challenge:
+      "TODO: Add a verified testing challenge and how you approached it.",
+    next: "TODO: Add a verified result or what you would improve next.",
+    liveUrl: "https://www.thehrm360.com",
+    repoUrl: "https://github.com/M360-Suites/hrm360-clientside",
+    linksTodo: true,
+    caseStudyUrl: "/case-studies/hrm",
   },
 ] as const;
 

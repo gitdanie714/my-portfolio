@@ -102,9 +102,8 @@ function HomePage() {
           title="Interfaces with a reason behind them."
         >
           <p className="section-copy">
-            A couple of projects that show how I think through frontend
-            behavior, integrations, and the details that make a product feel
-            dependable.
+            Frontend builds and quality engineering work, with the details,
+            integrations, and user flows that make products dependable.
           </p>
           <div className="project-grid">
             {projects.map((project, index) => (
@@ -151,6 +150,14 @@ function HomePage() {
                     ))}
                   </div>
                   <div className="project-links">
+                    {project.caseStudyUrl && (
+                      <a
+                        className="text-link"
+                        href={project.caseStudyUrl}
+                      >
+                        Read case study <span aria-hidden="true">→</span>
+                      </a>
+                    )}
                     {project.liveUrl && (
                       <a
                         className="text-link"

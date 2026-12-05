@@ -16,6 +16,18 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   await expect(
     page.getByRole("heading", { name: "Interfaces with a reason behind them." }),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CRM application" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "HRM application" })).toBeVisible();
+  const caseStudyLinks = page.getByRole("link", { name: "Read case study" });
+  await expect(caseStudyLinks).toHaveCount(2);
+  await expect(caseStudyLinks.nth(0)).toHaveAttribute(
+    "href",
+    "/case-studies/crm",
+  );
+  await expect(caseStudyLinks.nth(1)).toHaveAttribute(
+    "href",
+    "/case-studies/hrm",
+  );
   await expect(page.getByRole("link", { name: /Email Ella/ })).toHaveAttribute(
     "href",
     "mailto:daniellamarachi16@gmail.com",
