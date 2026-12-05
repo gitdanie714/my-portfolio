@@ -37,7 +37,10 @@ export const projects = [
     repoUrl: "https://github.com/gitdanie714/Scentara",
     linksTodo: false,
     caseStudyUrl: "",
-    image: null,
+    image: {
+      src: "/images/scentara-preview.jpg",
+      alt: "Scentara perfume store homepage with scent discovery and product navigation",
+    },
   },
   {
     id: "video-conferencing",
@@ -59,7 +62,10 @@ export const projects = [
     repoUrl: "",
     linksTodo: true,
     caseStudyUrl: "",
-    image: null,
+    image: {
+      src: "/images/video-preview.jpg",
+      alt: "Beam AI meetings homepage highlighting its low-bandwidth meeting experience",
+    },
   },
   {
     id: "crm",

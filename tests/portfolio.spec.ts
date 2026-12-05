@@ -16,9 +16,9 @@ test("home page loads, navigation reaches featured work, and contact is availabl
   await expect(
     page.getByRole("heading", { name: "Interfaces with a reason behind them." }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "CRM application" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "HRM application" })).toBeVisible();
   for (const [title, imagePath] of [
+    ["Scentara", "/images/scentara-preview.jpg"],
+    ["AI video conferencing app", "/images/video-preview.jpg"],
     ["CRM application", "/images/crm-preview.jpg"],
     ["HRM application", "/images/hrm-preview.jpg"],
   ]) {
@@ -27,10 +27,21 @@ test("home page loads, navigation reaches featured work, and contact is availabl
       .filter({ has: page.getByRole("heading", { name: title }) });
     const image = project.getByRole("img");
     await expect(image).toHaveAttribute("src", imagePath);
+    await image.scrollIntoViewIfNeeded();
     await expect
       .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
       .toBeGreaterThan(0);
+    await expect
+      .poll(() =>
+        image.evaluate((element: HTMLImageElement) => {
+          const { width, height } = element.getBoundingClientRect();
+          return width / height;
+        }),
+      )
+      .toBeGreaterThan(2);
   }
+  await expect(page.getByRole("heading", { name: "CRM application" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "HRM application" })).toBeVisible();
   const caseStudyLinks = page.getByRole("link", { name: "Read case study" });
   await expect(caseStudyLinks).toHaveCount(2);
   await expect(caseStudyLinks.nth(0)).toHaveAttribute(

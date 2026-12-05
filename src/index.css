@@ -127,8 +127,8 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid
 .section-title { max-width: 770px; margin: 0; color: var(--forest-deep); font-family: var(--serif); font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
 .section-copy { max-width: 700px; margin: 1.2rem 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.8; }
 .project-grid { display: grid; gap: 1.4rem; margin-top: 2.7rem; }
-.project-card { display: grid; overflow: hidden; border: 1px solid var(--line); background: var(--surface); grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); }
-.project-visual { position: relative; display: grid; min-height: 260px; place-items: center; overflow: hidden; background: var(--wash); }
+.project-card { display: grid; overflow: hidden; border: 1px solid var(--line); background: var(--surface); grid-template-columns: minmax(0, 1fr); }
+.project-visual { position: relative; display: grid; height: clamp(150px, 30vw, 400px); min-height: 0; place-items: center; overflow: hidden; background: var(--wash); }
 .project-visual::before, .project-visual::after { position: absolute; width: 75%; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--forest) 48%, transparent); border-radius: 50%; content: ""; }
 .project-visual::after { width: 52%; border-color: var(--coral); transform: translate(25%, -5%) scaleY(.72); }
 .project-visual.has-preview::before, .project-visual.has-preview::after { display: none; }
@@ -219,7 +219,7 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid
   .hero-art { min-height: 280px; margin-top: 2rem; }
   .scroll-cue { bottom: 1rem; }
   .project-card { grid-template-columns: 1fr; }
-  .project-visual { min-height: 220px; }
+  .project-visual { height: clamp(150px, 38vw, 220px); }
   .about-layout, .case-grid, .bug-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
